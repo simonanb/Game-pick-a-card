@@ -1,0 +1,536 @@
+/* ============================================================
+   CSS CUSTOM PROPERTIES
+   ============================================================ */
+:root {
+  --bg:           #0c0c16;
+  --bg-card:      rgba(255, 255, 255, 0.05);
+  --border-card:  rgba(255, 255, 255, 0.09);
+  --gold:         #ffd700;
+  --gold-soft:    rgba(255, 215, 0, 0.35);
+  --teal:         #00e5c8;
+  --teal-soft:    rgba(0, 229, 200, 0.35);
+  --text:         #f0f0f5;
+  --text-muted:   #7a7a8e;
+  --gradient:     linear-gradient(135deg, #ffd700 0%, #ff9500 100%);
+  --radius:       22px;
+  --shadow:       0 10px 40px rgba(0, 0, 0, 0.5);
+  --ease-spring:  cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-out:     cubic-bezier(0.25, 0, 0.2, 1);
+  --dur:          300ms;
+}
+
+/* ============================================================
+   RESET & BASE
+   ============================================================ */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  height: 100%;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+               'Helvetica Neue', Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Ambient background glow — purely decorative */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 60% 50% at 15% 15%,  rgba(255, 215, 0, 0.07)  0%, transparent 70%),
+    radial-gradient(ellipse 60% 50% at 85% 85%,  rgba(0, 229, 200, 0.07)  0%, transparent 70%);
+  z-index: 0;
+}
+
+button {
+  font-family: inherit;
+}
+
+/* ============================================================
+   SCREENS  (fade + very slight scale on enter)
+   ============================================================ */
+.screen {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transform: scale(0.97);
+  pointer-events: none;
+  transition: opacity 0.45s var(--ease-out), transform 0.45s var(--ease-out);
+  z-index: 1;
+}
+
+.screen.active {
+  opacity: 1;
+  transform: scale(1);
+  pointer-events: all;
+}
+
+/* ============================================================
+   START SCREEN
+   ============================================================ */
+.start-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+  padding: 2rem;
+  text-align: center;
+  max-width: 420px;
+  width: 100%;
+}
+
+.cake-icon {
+  font-size: clamp(4rem, 15vw, 6rem);
+  animation: float 3.2s ease-in-out infinite;
+  filter: drop-shadow(0 6px 18px rgba(255, 215, 0, 0.35));
+  line-height: 1;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0);    }
+  50%       { transform: translateY(-14px); }
+}
+
+h1 {
+  font-size: clamp(1.65rem, 6.5vw, 2.5rem);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  background: linear-gradient(140deg, #ffffff 30%, #ffd700 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.subtitle {
+  font-size: clamp(0.9rem, 3.5vw, 1.05rem);
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+/* ============================================================
+   SHARED BUTTON
+   ============================================================ */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.85rem 2.75rem;
+  background: var(--gradient);
+  color: #000;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.015em;
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  box-shadow: 0 4px 20px rgba(255, 215, 0, 0.4);
+  transition: transform 0.15s, box-shadow 0.15s;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 28px rgba(255, 215, 0, 0.5);
+}
+
+.btn-primary:active {
+  transform: scale(0.95);
+  box-shadow: 0 2px 12px rgba(255, 215, 0, 0.3);
+}
+
+.btn-primary.hidden {
+  display: none;
+}
+
+/* ============================================================
+   GAME SCREEN — HEADER
+   ============================================================ */
+#screen-game {
+  gap: 0;
+  padding: 0;
+  justify-content: flex-start;
+}
+
+.game-header {
+  width: 100%;
+  max-width: 500px;
+  padding: 1.5rem 1.5rem 0.6rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  flex-shrink: 0;
+}
+
+.progress-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.progress-track {
+  flex: 1;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.09);
+  border-radius: 99px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: var(--gradient);
+  border-radius: 99px;
+  width: 20%;                  /* updated by JS */
+  transition: width 0.55s var(--ease-out);
+}
+
+.progress-label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  white-space: nowrap;
+  min-width: 32px;
+  text-align: right;
+}
+
+.hint-text {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  text-align: center;
+  transition: opacity 0.3s;
+}
+
+/* ============================================================
+   GAME SCREEN — CARDS AREA
+   ============================================================ */
+.cards-area {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.9rem;
+  padding: 0.8rem 1.25rem;
+  width: 100%;
+  max-width: 500px;
+  min-height: 0;
+}
+
+/* Step-enter animation — triggered by JS adding .step-enter */
+.cards-area.step-enter .gift-card:nth-child(1) {
+  animation: cardEnter 0.48s var(--ease-spring) both;
+}
+.cards-area.step-enter .gift-card:nth-child(3) {
+  animation: cardEnter 0.48s var(--ease-spring) 0.08s both;
+}
+
+@keyframes cardEnter {
+  from { opacity: 0; transform: translateY(28px) scale(0.9); }
+  to   { opacity: 1; transform: translateY(0)    scale(1);   }
+}
+
+/* ---- Gift Card ---- */
+.gift-card {
+  flex: 1 1 0;
+  height: clamp(220px, 48vw, 340px);
+  background: var(--bg-card);
+  border: 1.5px solid var(--border-card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.9rem;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  /* Default transitions (overridden inline during swap animation) */
+  transition:
+    transform     var(--dur) var(--ease-out),
+    border-color  var(--dur) var(--ease-out),
+    box-shadow    var(--dur) var(--ease-out),
+    opacity       var(--dur) var(--ease-out);
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  outline: none;
+}
+
+/* Hover — only on interactive cards */
+.gift-card:hover:not(.selected):not(.rejected):not(.no-interact) {
+  transform: translateY(-5px);
+  border-color: rgba(255, 255, 255, 0.18);
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.55);
+}
+
+.gift-card:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+.gift-card:active:not(.selected):not(.rejected):not(.no-interact) {
+  transform: scale(0.96);
+}
+
+/* Glossy shine overlay */
+.card-shine {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.07) 0%,
+    transparent 55%
+  );
+  pointer-events: none;
+}
+
+/* Icon / Image */
+.card-media {
+  font-size: clamp(2.8rem, 11vw, 4.5rem);
+  line-height: 1;
+  transition: transform 0.3s var(--ease-spring);
+}
+
+.gift-card:hover:not(.selected):not(.rejected):not(.no-interact) .card-media {
+  transform: scale(1.1);
+}
+
+/* Image inside .card-media */
+.card-media img {
+  width:  clamp(72px, 28vw, 130px);
+  height: clamp(72px, 28vw, 130px);
+  object-fit: contain;
+  border-radius: 12px;
+}
+
+/* Label */
+.card-label {
+  font-size: clamp(0.72rem, 2.8vw, 0.92rem);
+  font-weight: 600;
+  color: var(--text);
+  text-align: center;
+  padding: 0 0.75rem;
+  line-height: 1.35;
+  white-space: pre-line;    /* honours \n in label strings */
+}
+
+/* ---- Check badge (shown when selected) ---- */
+.check-badge {
+  position: absolute;
+  top: 11px;
+  right: 11px;
+  width: 27px;
+  height: 27px;
+  background: var(--gold);
+  color: #000;
+  font-size: 0.72rem;
+  font-weight: 800;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transform: scale(0.4);
+  transition: opacity 0.25s, transform 0.25s var(--ease-spring);
+}
+
+/* ---- State: SELECTED (golden glow) ---- */
+.gift-card.selected {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 2px var(--gold), 0 10px 40px var(--gold-soft), var(--shadow);
+  cursor: default;
+}
+
+.gift-card.selected .check-badge {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* ---- State: PICKED (brief scale flash to confirm the keep) ---- */
+.gift-card.picked {
+  animation: confirmPick 0.48s ease forwards;
+}
+
+@keyframes confirmPick {
+  0%   { transform: scale(1);    }
+  35%  { transform: scale(1.07); }
+  100% { transform: scale(1);    }
+}
+
+/* ---- State: NO-INTERACT (cursor off, but still visible) ---- */
+.gift-card.no-interact {
+  cursor: default;
+  pointer-events: none;
+}
+
+/* ---- State: REJECTED (step-5 wrong pick) ---- */
+.gift-card.rejected {
+  opacity: 0.28;
+  cursor: default;
+  pointer-events: none;
+}
+
+/* ---- State: HIGHLIGHTED (camera pulse — step 5 await) ---- */
+.gift-card.highlighted {
+  border-color: var(--teal);
+  box-shadow: 0 0 0 2px var(--teal), 0 10px 40px var(--teal-soft), var(--shadow);
+  animation: tealPulse 1.6s ease-in-out infinite;
+  cursor: pointer;
+  pointer-events: all;
+}
+
+@keyframes tealPulse {
+  0%, 100% { box-shadow: 0 0 0 2px var(--teal), 0 10px 40px var(--teal-soft),         var(--shadow); }
+  50%       { box-shadow: 0 0 0 4px var(--teal), 0 10px 55px rgba(0,229,200,0.55), var(--shadow); }
+}
+
+/* ============================================================
+   VS DIVIDER
+   ============================================================ */
+.vs-divider {
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+/* ============================================================
+   GAME SCREEN — FOOTER
+   ============================================================ */
+.game-footer {
+  width: 100%;
+  max-width: 500px;
+  padding: 0.5rem 1.5rem 2.25rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.7rem;
+  min-height: 80px;
+  flex-shrink: 0;
+}
+
+/* Step-5 message + camera CTA */
+.step5-msg {
+  font-size: 1.05rem;
+  text-align: center;
+  line-height: 1.55;
+  color: var(--text-muted);
+  min-height: 1.3em;
+  transition: opacity 0.3s;
+}
+
+.step5-msg .cta {
+  color: var(--teal);
+  font-weight: 600;
+}
+
+/* ============================================================
+   RESULT SCREEN
+   ============================================================ */
+#screen-result {
+  z-index: 10;
+}
+
+#confetti-canvas {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9;
+}
+
+.result-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.2rem;
+  padding: 2rem;
+  text-align: center;
+  max-width: 400px;
+  width: 100%;
+  z-index: 11;
+  position: relative;
+}
+
+.result-trophy {
+  font-size: clamp(4rem, 15vw, 6rem);
+  animation: bounceIn 0.55s var(--ease-spring) both;
+  filter: drop-shadow(0 6px 18px rgba(255, 215, 0, 0.4));
+}
+
+@keyframes bounceIn {
+  from { transform: scale(0) rotate(-15deg); opacity: 0; }
+  to   { transform: scale(1) rotate(0deg);   opacity: 1; }
+}
+
+#result-title {
+  font-size: clamp(1.6rem, 6vw, 2.2rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  background: linear-gradient(140deg, #ffffff 30%, var(--gold) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+#result-msg {
+  font-size: 1rem;
+  color: #c8c8d8;
+  line-height: 1.65;
+}
+
+/* ============================================================
+   VERY SMALL SCREENS  (< 380px — stack cards vertically)
+   ============================================================ */
+@media (max-width: 380px) {
+  .cards-area {
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+
+  .gift-card {
+    flex: none;
+    width: 100%;
+    height: 160px;
+  }
+
+  .card-media {
+    font-size: 2.4rem;
+  }
+
+  .vs-divider {
+    display: none;
+  }
+}
+
+/* ============================================================
+   LANDSCAPE / SHORT SCREENS
+   ============================================================ */
+@media (max-height: 540px) {
+  .game-header {
+    padding-top: 1rem;
+    padding-bottom: 0.3rem;
+  }
+  .gift-card {
+    height: clamp(160px, 38vw, 260px);
+  }
+  .card-media {
+    font-size: 2.5rem;
+  }
+  .game-footer {
+    padding-bottom: 1rem;
+  }
+}

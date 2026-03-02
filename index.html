@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+  <title>Happy 30th Birthday</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- =============================================
+       START SCREEN
+  ============================================= -->
+  <div id="screen-start" class="screen active">
+    <div class="start-inner">
+      <div class="cake-icon">🎂</div>
+      <h1>Choose Your<br>30th Birthday Gift</h1>
+      <p class="subtitle">Pick what you prefer. Choose wisely 😄</p>
+      <button id="btn-start" class="btn-primary">Start</button>
+    </div>
+  </div>
+
+  <!-- =============================================
+       GAME SCREEN
+  ============================================= -->
+  <div id="screen-game" class="screen">
+
+    <!-- Header: progress + hint -->
+    <header class="game-header">
+      <div class="progress-row">
+        <div class="progress-track">
+          <div id="progress-bar" class="progress-fill"></div>
+        </div>
+        <span id="progress-text" class="progress-label">1 / 5</span>
+      </div>
+      <p id="hint-text" class="hint-text">Tap a gift to continue.</p>
+    </header>
+
+    <!-- The two gift cards -->
+    <main id="cards-area" class="cards-area">
+
+      <div id="card-left" class="gift-card" role="button" tabindex="0" aria-label="Left gift option">
+        <div class="card-shine"></div>
+        <div class="card-media" id="media-left"></div>
+        <div class="card-label" id="label-left"></div>
+        <div class="check-badge">✓</div>
+      </div>
+
+      <div class="vs-divider" aria-hidden="true">VS</div>
+
+      <div id="card-right" class="gift-card" role="button" tabindex="0" aria-label="Right gift option">
+        <div class="card-shine"></div>
+        <div class="card-media" id="media-right"></div>
+        <div class="card-label" id="label-right"></div>
+        <div class="check-badge">✓</div>
+      </div>
+
+    </main>
+
+    <!-- Footer: step-5 messages + continue button -->
+    <footer class="game-footer">
+      <div id="step5-msg" class="step5-msg" aria-live="polite"></div>
+      <button id="btn-continue" class="btn-primary hidden">Continue →</button>
+    </footer>
+
+  </div>
+
+  <!-- =============================================
+       RESULT SCREEN
+  ============================================= -->
+  <div id="screen-result" class="screen" aria-live="polite">
+    <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+    <div class="result-inner">
+      <div class="result-trophy" id="result-trophy">🎁</div>
+      <h2 id="result-title">Congratulations!</h2>
+      <p id="result-msg"></p>
+      <button id="btn-replay" class="btn-primary">Replay 🔄</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -233,7 +233,7 @@ function handleCardClick(side) {
       $other.setAttribute('tabindex', '-1');
       $other.setAttribute('aria-disabled', 'true');
       $hintText.style.opacity = '0';
-      $step5Msg.textContent   = 'Nice try… maybe you should try the other gift 😏';
+      $step5Msg.textContent   = 'Sorry, you only have one choice here 😄';
     }
   });
 }
